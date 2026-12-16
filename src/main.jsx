@@ -7,7 +7,7 @@ import { StoreProvider } from "./store.jsx";
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     {/* "user" respects the OS reduced-motion setting everywhere */}
     <MotionConfig reducedMotion="user">
       <StoreProvider><App /></StoreProvider>
