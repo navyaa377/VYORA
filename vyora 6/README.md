@@ -1,0 +1,19 @@
+# VYORA – Stage 1: design system + homepage
+npm install && npm run dev
+
+Stages: 1 Homepage, 2 Buyer pages, 3 Seller dashboard + admin + storefront (done) → 4 Backend. Log in with the demo role picker to reach /seller or /admin.
+Images are picsum.photos placeholders. Wishlist, cart, follow and toasts work with in-memory state.
+
+## Stage 4: backend (server/)
+cd server && cp .env.example .env   # fill in MongoDB, JWT secret, Cloudinary, Razorpay (test keys first)
+npm install && npm run dev          # API on :5000
+node scripts/makeAdmin.js you@example.com   # after registering, to create an admin
+
+The frontend still uses sample data. Connect it screen by screen with src/api.js
+(login/register → products → cart/checkout with Razorpay Checkout → seller → admin), then test each flow.
+
+## Stage 5: live mode
+cp .env.example .env   # sets VITE_API_URL; remove it to go back to demo data
+Run the server (server/) and the client (npm run dev). Wired to the API: login/register, seller signup, catalog, wishlist/follow,
+Razorpay checkout + signature verification, buyer orders, reviews (submit), seller products/orders/store, admin product hiding.
+Admin screens are live too (users, seller verification, orders, payments, disputes, analytics). Still sample: seller charts, review history on product pages.
